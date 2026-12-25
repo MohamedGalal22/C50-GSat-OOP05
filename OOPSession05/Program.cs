@@ -2,6 +2,7 @@
 using System.Runtime.ConstrainedExecution;
 using System.Runtime.Intrinsics.X86;
 using System.Timers;
+using System.Xml.Linq;
 
 namespace OOPSession05
 {
@@ -107,6 +108,33 @@ namespace OOPSession05
             //d) Can an extension method access private members of the class it extends? 
             //Answer: No. An extension method cannot access private or protected members of the class it extends.
             #endregion
+
+
+            #region Q5 Partial Classes and Partial Methods
+            //a) What is a Partial Class?
+            //Answer: A Partial Class in C# is a class whose definition is split across two or more source files (or sections
+            //within the same file) using the partial keyword.
+
+            //b) Why would a developer split one class into multiple files?
+            //(1) Separating Auto-Generated Code from Hand-Written Code.
+            //(2) Reducing Merge Conflicts on Teams.
+            //(3) Improving Readability & Organization.
+            //(4) Keeping Interfaces or Contracts Clean.
+
+            //c) What is a Partial Method?
+            //Answer: A Partial Method is a method declared inside a partial class (or partial struct) whose implementation is
+            //optional. One part defines the signature with the partial keyword, and another part—or a source generator—may
+            //optionally provide the body.
+
+            //d) What happens if a declared partial method has no implementation? 
+            //Answer: If a declared partial method has no implementing body, what happens depends on how it was declared:
+            // (1) Classic partial method(void, no access modifier / implicitly private, no out parameters):
+            //The compiler erases both the method declaration and every call site to it during compilation.
+            // (2) Explicitly accessible or non-void partial method (C# 9+):
+            //If you give it an access modifier(such as public, internal, or private), a non-void return type,
+            //or out parameters, an implementation is mandatory.
+            #endregion
+
         }
     }
 }
