@@ -1,4 +1,5 @@
-﻿using System.Runtime.ConstrainedExecution;
+﻿using System.Reflection.Metadata;
+using System.Runtime.ConstrainedExecution;
 using System.Runtime.Intrinsics.X86;
 using System.Timers;
 
@@ -89,6 +90,23 @@ namespace OOPSession05
             //all access happens directly through the class name.
             #endregion
 
+            #region Q4 Extension Methods
+            //a) What is an Extension Method?
+            //Answer: An Extension Method in C# is a special kind of static method that lets you "add" new methods to an
+            //existing type (such as a class, struct, interface, or built-in type like string or int) without modifying its
+            //source code, recompiling it, or creating a derived subclass.
+            //Even though it is defined as a static method inside a static class, you can call it as if it were an instance
+            //method on the extended type.
+
+            //b) What keyword must be used in the first parameter of an extension method?
+            //Answer: The this keyword.
+
+            //c) Where must an extension method be declared?
+            //Answer: An extension method must be declared as a static method inside a top-level,non-generic static class.
+
+            //d) Can an extension method access private members of the class it extends? 
+            //Answer: No. An extension method cannot access private or protected members of the class it extends.
+            #endregion
         }
     }
 }
