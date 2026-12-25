@@ -1,4 +1,8 @@
-﻿namespace OOPSession05
+﻿using System.Runtime.ConstrainedExecution;
+using System.Runtime.Intrinsics.X86;
+using System.Timers;
+
+namespace OOPSession05
 {
     internal class Program
     {
@@ -52,6 +56,37 @@
             //Answer: A Deep Copy is safer than a Shallow Copy whenever you clone an object that contains mutable
             //reference-type members (such as a List, dictionary, array, or nested class object) and you need to edit
             //the copy without corrupting the original. 
+            #endregion
+
+            #region Q3 Static Members
+            //a) What is a static field, and how is it different from an instance field ?
+            //Answer: A (static field) belongs to the type (class) itself rather than to any specific object,
+            //so one single copy is shared across all instances of that class.
+            //An (instance field) belongs to each individual object,
+            //so every instance created with new gets its own separate copy. 
+
+            //b) What is a static method? Can a static method directly access instance members?
+            //Answer: A static method is a method that belongs to the class (type) itself rather than to any specific object
+            //instance. You call it using the class name
+            //Can a static method directly access instance members?
+            //Answer: No.
+            //static method cannot directly access instance fields, properties, or methods, and it cannot use the this keyword.
+
+            //c) What is a static constructor, and when is it executed ?
+            //Answer: A static constructor is a special parameterless constructor declared with the static keyword used to
+            //initialize static fields/data of a class or struct once. Unlike an instance constructor,
+            //it has no access modifiers (public, private, etc.), cannot take parameters, and cannot be called directly.
+            //When Is It Executed?
+            //Answer: The CLR executes a static constructor at most once per type(per application domain),
+            //automatically before the first use of that type.
+
+            //d) What is a static class? Can you create an object from a static class? 
+            //Answer: A static class is a class declared with the static keyword that can contain only static members
+            //(static fields, properties, methods, events, and a static constructor) and cannot be inherited from (it is implicitly sealed).
+            //Can you create an object from a static class?
+            //Answer: No.
+            //You cannot instantiate a static class with new, Because it has no instance state or instance constructors,
+            //all access happens directly through the class name.
             #endregion
 
         }
